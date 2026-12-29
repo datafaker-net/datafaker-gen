@@ -6,7 +6,7 @@ fields:
   - name: firstname
     locale: ja-JP
     generators: [ Name#firstName ]
-  - name: phone numbers
+  - name: phone_numbers
     type: array
     minLength: 2
     maxLength: 5
@@ -18,5 +18,5 @@ fields:
         generators: [ Address#country ]
       - name: city
         generators: [ Address#city ]
-      - name: street address
+      - name: street_address
         generators: [ Address#streetAddress ]

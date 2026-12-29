@@ -18,8 +18,8 @@ which will generate 2 random records in json format and output it to the termina
 like 
 ```json
 [
-{"lastname": "Howell", "firstname": "麻美", "phone numbers": ["(979) 786-5201", "(708) 707-4500"], "address": {"country": "Cote d'Ivoire", "city": "East Albertoburgh", "street address": "1734 Botsford Drives"}},
-{"lastname": null, "firstname": "蒼空", "phone numbers": ["(513) 352-0492", "(928) 813-7762", "(419) 616-6421"], "address": {"country": "Belgium", "city": "South Willis", "street address": "100 Dulce Turnpike"}}
+{"lastname": "Howell", "firstname": "麻美", "phone_numbers": ["(979) 786-5201", "(708) 707-4500"], "address": {"country": "Cote d'Ivoire", "city": "East Albertoburgh", "street_address": "1734 Botsford Drives"}},
+{"lastname": null, "firstname": "蒼空", "phone_numbers": ["(513) 352-0492", "(928) 813-7762", "(419) 616-6421"], "address": {"country": "Belgium", "city": "South Willis", "street_address": "100 Dulce Turnpike"}}
 ]
 ```
 
@@ -104,7 +104,7 @@ fields:
   - name: firstname
     locale: ja-JP
     generators: [ Name#firstName ]
-  - name: phone numbers
+  - name: phone_numbers
     type: array # special type for collection field
     minLength: 2 # parameter to specify min length of array
     maxLength: 5 # parameter to specify max length of array
@@ -118,8 +118,8 @@ bin/datafaker_gen -f json -n 2 -sink cli
 could be 
 ```json
 [
-{"lastname": "Littel", "firstname": "辰雄", "phone numbers": ["(270) 857-3976 x5352", "(605) 253-6302 x5863"]},
-{"lastname": "Lebsack", "firstname": "英樹", "phone numbers": ["(612) 956-2065", "1-708-334-9522", "(973) 979-3113", "1-484-404-4443"]}
+{"lastname": "Littel", "firstname": "辰雄", "phone_numbers": ["(270) 857-3976 x5352", "(605) 253-6302 x5863"]},
+{"lastname": "Lebsack", "firstname": "英樹", "phone_numbers": ["(612) 956-2065", "1-708-334-9522", "(973) 979-3113", "1-484-404-4443"]}
 ]
 ```
 
@@ -135,7 +135,7 @@ fields:
   - name: firstname
     locale: ja-JP
     generators: [ Name#firstName ]
-  - name: phone numbers
+  - name: phone_numbers
     type: array
     minLength: 2
     maxLength: 5
@@ -147,7 +147,7 @@ fields:
         generators: [ Address#country ]
       - name: city
         generators: [ Address#city ]
-      - name: street address
+      - name: street_address
         generators: [ Address#streetAddress ]
 ```
 and for 
@@ -157,8 +157,8 @@ bin/datafaker_gen -f json -n 2 -sink cli
 it gives something like
 ```json
 [
-{"lastname": "Macejkovic", "firstname": "正治", "phone numbers": ["757-317-9481", "(707) 678-8732", "(970) 270-9267", "(224) 209-6756"], "address": {"country": "Heard Island and McDonald Islands", "city": "New Chrissy", "street address": "961 Arthur Shoal"}},
-{"lastname": "Altenwerth", "firstname": "陽子", "phone numbers": ["(503) 412-1163 x5984", "1-260-832-0986"], "address": {"country": "Dominican Republic", "city": "East Ed", "street address": "955 Martin Tunnel"}}
+{"lastname": "Macejkovic", "firstname": "正治", "phone_numbers": ["757-317-9481", "(707) 678-8732", "(970) 270-9267", "(224) 209-6756"], "address": {"country": "Heard Island and McDonald Islands", "city": "New Chrissy", "street_address": "961 Arthur Shoal"}},
+{"lastname": "Altenwerth", "firstname": "陽子", "phone_numbers": ["(503) 412-1163 x5984", "1-260-832-0986"], "address": {"country": "Dominican Republic", "city": "East Ed", "street_address": "955 Martin Tunnel"}}
 ]
 ```
 
