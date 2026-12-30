@@ -12,3 +12,4 @@ jobs:
     uses: datafaker-net/datafaker-gen/.github/workflows/ci.yml@ci
     with:
       skip_integration_tests: false
+    secrets: inherit
